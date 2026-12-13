@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Info — Miss Pixel // Aero Glass Studio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Photorealistic Fullscreen Wallpaper Stage -->
+  <div id="wallpaper-stage" class="wallpaper-stage" aria-hidden="true"></div>
+  <div class="wallpaper-overlay" aria-hidden="true"></div>
+  <div id="ambient-orbs" aria-hidden="true"></div>
+
+  <div class="desktop-shell">
+    <!-- 3D Glossy Aero Glass Top Navigation -->
+    <header class="aero-top-dock">
+      <a href="index.html" class="brand-cluster">
+        <div class="chrome-sphere" aria-hidden="true"></div>
+        <div class="brand-meta">
+          <span class="title">MISS PIXEL // AERO GLASS</span>
+          <span class="subtitle">3D Skeuomorphic Web Interface &bull; 2006–2009 Edition</span>
+        </div>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-pill-group">
+        <li><a href="index.html" class="aero-pill">Aero Home</a></li>
+        <li><a href="gallery.html" class="aero-pill">Visual Gallery</a></li>
+        <li><a href="player.html" class="aero-pill">3D Media Player</a></li>
+        <li><a href="about.html" class="aero-pill active">System Info</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="aero-glass-window">
+        <div class="vista-titlebar">
+          <div class="vista-title-left">
+            <span class="status-led"></span>
+            <span>System_Properties.cpl — Miss Pixel Aero Studio</span>
+          </div>
+          <div class="vista-caption-btns" aria-hidden="true">
+            <span class="cap-btn">_</span>
+            <span class="cap-btn">[]</span>
+            <span class="cap-btn close-red">X</span>
+          </div>
+        </div>
+
+        <div class="window-content">
+          <div class="hero-split">
+            <div>
+              <span class="eyebrow-tag">ARCHITECTURE &amp; DESIGN SPEC</span>
+              <h1 class="hero-headline" style="font-size: 1.95rem;">About This 3D Aero Build</h1>
+              <p class="hero-lead">
+                This static site recreates the tactile depth, glass reflections, and optimistic futurism of 2006–2009 user interfaces using pure HTML5, layered CSS3 gradients, backdrop blur filters, and lightweight JavaScript.
+              </p>
+              <div class="action-row">
+                <a href="index.html" class="aero-pill aero-pill-aqua">Return to Desktop</a>
+                <a href="player.html" class="aero-pill">Launch 3D Player</a>
+              </div>
+            </div>
+
+            <div class="aero-card">
+              <span class="card-badge-num">GITHUB PAGES READY</span>
+              <h3>Deployment Steps</h3>
+              <ol style="padding-left: 18px; line-height: 1.75; font-size: 0.92rem; color: #13446b;">
+                <li>Extract all files from the ZIP archive so <code>index.html</code> sits in the root folder.</li>
+                <li>Upload all files and folders (<code>css/</code>, <code>js/</code>, <code>assets/</code>) to your GitHub repository.</li>
+                <li>Open <strong>Settings &rarr; Pages</strong>, select branch <code>main</code> (<code>/root</code>), and click <strong>Save</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher -->
+  <footer class="aero-taskbar">
+    <div class="taskbar-left">
+      <a href="index.html" class="start-orb-btn" style="text-decoration:none;">
+        <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#4ce8ff,#0055bb);border:1px solid #fff;"></span>
+        AERO DESKTOP
+      </a>
+      <div class="wallpaper-switcher" aria-label="Wallpaper Theme Switcher">
+        <button type="button" class="wp-chip wp-active" data-wallpaper="assets/images/bg-reef-horizon.jpg">Reef Horizon</button>
+        <button type="button" class="wp-chip" data-wallpaper="assets/images/bg-island-monitor.jpg">Island Display</button>
+        <button type="button" class="wp-chip" data-wallpaper="assets/images/bg-bliss-skyline.jpg">Bliss Skyline</button>
+        <button type="button" class="wp-chip" data-wallpaper="assets/images/art-glass-dolphin.jpg">Aqua Dolphin</button>
+      </div>
+    </div>
+    <div class="system-tray">
+      <span>AERO GLASS: ON</span>
+      <span>|</span>
+      <span id="tray-clock">15:30</span>
+    </div>
+  </footer>
+
+  <script src="js/aero.js"></script>
+</body>
+</html>

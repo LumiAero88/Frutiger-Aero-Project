@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Media Player — Miss Pixel // Aero Glass Studio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Photorealistic Fullscreen Wallpaper Stage -->
+  <div id="wallpaper-stage" class="wallpaper-stage" aria-hidden="true"></div>
+  <div class="wallpaper-overlay" aria-hidden="true"></div>
+  <div id="ambient-orbs" aria-hidden="true"></div>
+
+  <div class="desktop-shell">
+    <!-- 3D Glossy Aero Glass Top Navigation -->
+    <header class="aero-top-dock">
+      <a href="index.html" class="brand-cluster">
+        <div class="chrome-sphere" aria-hidden="true"></div>
+        <div class="brand-meta">
+          <span class="title">MISS PIXEL // AERO GLASS</span>
+          <span class="subtitle">3D Skeuomorphic Web Interface &bull; 2006–2009 Edition</span>
+        </div>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-pill-group">
+        <li><a href="index.html" class="aero-pill">Aero Home</a></li>
+        <li><a href="gallery.html" class="aero-pill">Visual Gallery</a></li>
+        <li><a href="player.html" class="aero-pill active">3D Media Player</a></li>
+        <li><a href="about.html" class="aero-pill">System Info</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="aero-glass-window">
+        <div class="vista-titlebar">
+          <div class="vista-title-left">
+            <span class="status-led"></span>
+            <span>Aero_Audio_Pod_v11.exe — 3D Spatial Sound Deck</span>
+          </div>
+          <div class="vista-caption-btns" aria-hidden="true">
+            <span class="cap-btn">_</span>
+            <span class="cap-btn">[]</span>
+            <span class="cap-btn close-red">X</span>
+          </div>
+        </div>
+
+        <div class="window-content">
+          <div style="text-align: center; max-width: 660px; margin: 0 auto 24px;">
+            <span class="eyebrow-tag">FUTURISTIC 2007 CHROME &amp; AQUA DECK</span>
+            <h1 class="hero-headline" style="font-size: 1.95rem;">3D Glossy Media Player</h1>
+            <p class="hero-lead" style="margin-bottom: 0;">
+              Click <strong>PLAY</strong> to test the built-in electronic aquatic synth loop right away, or place your own instrumental MP3 files (<code>track1.mp3</code>, <code>track2.mp3</code>, <code>track3.mp3</code>) inside <code>assets/audio/</code>.
+            </p>
+          </div>
+
+          <!-- 3D Futuristic Media Player Chassis -->
+          <div id="futuristic-player" class="futuristic-player-chassis">
+            <div class="player-inner-bezel">
+              <div class="lcd-visor">
+                <div class="lcd-status-row">
+                  <span>DIGITAL AUDIO // 44.1 KHZ STEREO</span>
+                  <span>AERO SPECTRUM ENGINE</span>
+                </div>
+                <div id="lcd-title" class="lcd-track-name">01. Crystal Reef Horizon (Instrumental)</div>
+                <div id="lcd-artist" class="lcd-track-artist">Miss Pixel // 2007 Aquatic &amp; Glass Synth</div>
+
+                <div class="spectrum-bay" aria-hidden="true">
+                  <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                  <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                  <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                  <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                  <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                  <div class="spec-bar"></div><div class="spec-bar"></div><div class="spec-bar"></div>
+                  <div class="spec-bar"></div><div class="spec-bar"></div>
+                </div>
+
+                <div class="lcd-scrubber-row">
+                  <div class="scrubber-groove">
+                    <div id="scrubber-glow" class="scrubber-glow"></div>
+                  </div>
+                  <span id="lcd-time">00:00 / 02:30</span>
+                </div>
+              </div>
+
+              <!-- 3D Tactile Chrome/Aqua Buttons -->
+              <div class="transport-deck">
+                <button type="button" id="btn-prev" class="orb-ctrl" aria-label="Previous Track">PREV</button>
+                <button type="button" id="btn-play" class="orb-ctrl orb-play-hero" aria-label="Play or Pause">PLAY</button>
+                <button type="button" id="btn-stop" class="orb-ctrl" aria-label="Stop">STOP</button>
+                <button type="button" id="btn-next" class="orb-ctrl" aria-label="Next Track">NEXT</button>
+              </div>
+
+              <!-- Playlist Tray -->
+              <div class="playlist-tray">
+                <div class="track-row is-active">
+                  <span>01. Crystal Reef Horizon (Instrumental)</span>
+                  <span>02:30</span>
+                </div>
+                <div class="track-row">
+                  <span>02. Aero Glass Plaza (Instrumental)</span>
+                  <span>02:15</span>
+                </div>
+                <div class="track-row">
+                  <span>03. Liquid Sunlight 2008 (Instrumental)</span>
+                  <span>02:45</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher -->
+  <footer class="aero-taskbar">
+    <div class="taskbar-left">
+      <a href="index.html" class="start-orb-btn" style="text-decoration:none;">
+        <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#4ce8ff,#0055bb);border:1px solid #fff;"></span>
+        AERO DESKTOP
+      </a>
+      <div class="wallpaper-switcher" aria-label="Wallpaper Theme Switcher">
+        <button type="button" class="wp-chip wp-active" data-wallpaper="assets/images/bg-reef-horizon.jpg">Reef Horizon</button>
+        <button type="button" class="wp-chip" data-wallpaper="assets/images/bg-island-monitor.jpg">Island Display</button>
+        <button type="button" class="wp-chip" data-wallpaper="assets/images/bg-bliss-skyline.jpg">Bliss Skyline</button>
+        <button type="button" class="wp-chip" data-wallpaper="assets/images/art-glass-dolphin.jpg">Aqua Dolphin</button>
+      </div>
+    </div>
+    <div class="system-tray">
+      <span>AERO GLASS: ON</span>
+      <span>|</span>
+      <span id="tray-clock">15:30</span>
+    </div>
+  </footer>
+
+  <script src="js/aero.js"></script>
+</body>
+</html>
