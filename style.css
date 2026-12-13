@@ -35,7 +35,7 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: -3;
-  background-image: url("../assets/images/bg-reef-horizon.jpg");
+  background-image: url("bg-reef-horizon.jpg");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;

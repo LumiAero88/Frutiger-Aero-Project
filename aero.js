@@ -84,7 +84,7 @@ function initFuturisticPlayer() {
       title: "01. Crystal Reef Horizon (Instrumental)",
       artist: "Miss Pixel // 2007 Aquatic & Glass Synth",
       duration: "02:30",
-      file: "assets/audio/track1.mp3",
+      file: "track1.mp3",
       chords: [
         [261.63, 329.63, 392.00, 493.88],
         [220.00, 261.63, 329.63, 392.00],
@@ -96,7 +96,7 @@ function initFuturisticPlayer() {
       title: "02. Aero Glass Plaza (Instrumental)",
       artist: "Miss Pixel // Wii Menu & Y2K Ambient",
       duration: "02:15",
-      file: "assets/audio/track2.mp3",
+      file: "track2.mp3",
       chords: [
         [293.66, 349.23, 440.00, 523.25],
         [196.00, 246.94, 293.66, 349.23],
@@ -108,7 +108,7 @@ function initFuturisticPlayer() {
       title: "03. Liquid Sunlight 2008 (Instrumental)",
       artist: "Miss Pixel // Glossy Electronic Chillout",
       duration: "02:45",
-      file: "assets/audio/track3.mp3",
+      file: "track3.mp3",
       chords: [
         [174.61, 220.00, 261.63, 349.23],
         [196.00, 246.94, 293.66, 392.00],
