@@ -25,7 +25,7 @@ const LUMIAERO_TRACKS = [
     artist: "Project LumiAero // Instrumental",
     duration: "02:39",
     file: "track3.mp3",
-    cover: "art-prism-butterfly.jpg"
+    cover: "logo-lumiaero-square.jpg"
   }
 ];
 
@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSystemTrayClock();
   initPersistentAudioEngine();
   bindPlayerPageUI();
+  initCommunityAndMoodHub();
   initSeamlessNavigation();
 });
 
@@ -111,8 +112,9 @@ async function navigateToPage(url, pushHistory = true) {
       pill.classList.toggle("active", pillHref === targetFile);
     });
 
-    // Re-bind full 3D Media Player controls if user navigated to player.html
+    // Re-bind full 3D Media Player & Community Hub controls
     bindPlayerPageUI();
+    initCommunityAndMoodHub();
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (err) {
     window.location.href = url;
@@ -569,4 +571,97 @@ function initSystemTrayClock() {
   };
   update();
   setInterval(update, 15000);
+}
+
+
+/* 7. Interactive Pastel Mood Tracker & LumiAero Community Wall */
+function initCommunityAndMoodHub() {
+  const moodTiles = document.querySelectorAll("[data-mood-label]");
+  const moodStatus = document.getElementById("mood-status-text");
+
+  if (moodTiles.length && moodStatus) {
+    const savedMood = localStorage.getItem("lumiAeroUserMood");
+    if (savedMood) {
+      moodStatus.textContent = `Current Aura: ${savedMood}`;
+      moodTiles.forEach((t) => {
+        t.classList.toggle("mood-selected", t.getAttribute("data-mood-label") === savedMood);
+      });
+    }
+
+    moodTiles.forEach((tile) => {
+      tile.addEventListener("click", () => {
+        const label = tile.getAttribute("data-mood-label");
+        localStorage.setItem("lumiAeroUserMood", label);
+        moodStatus.textContent = `Current Aura: ${label}`;
+        moodTiles.forEach((t) => t.classList.remove("mood-selected"));
+        tile.classList.add("mood-selected");
+      });
+    });
+  }
+
+  const wallForm = document.getElementById("lumi-wall-form");
+  const wallList = document.getElementById("lumi-wall-list");
+  if (wallForm && wallList) {
+    const defaultPosts = [
+      { author: "Miss Pixel (Creator)", text: "Welcome to Project LumiAero! Put on Echo of Aero, pop some bubbles and unwind.", hearts: 12 },
+      { author: "Lina // Leipzig", text: "Listening to Ikigai while watching the clouds drift by — pure nostalgia.", hearts: 7 },
+      { author: "Alex // Cloud Nine", text: "Love the mix of classic 2007 Frutiger Aero glass and soft pastel pink!", hearts: 9 }
+    ];
+
+    let posts = defaultPosts;
+    try {
+      const stored = JSON.parse(localStorage.getItem("lumiAeroCommunityPosts"));
+      if (Array.isArray(stored) && stored.length) posts = stored;
+    } catch (e) {}
+
+    const renderPosts = () => {
+      wallList.innerHTML = "";
+      posts.forEach((post, idx) => {
+        const item = document.createElement("div");
+        item.className = "feed-item";
+        item.innerHTML = `
+          <div class="feed-header">
+            <span>${escapeHtml(post.author)}</span>
+            <button type="button" class="react-btn" data-heart-idx="${idx}">♥ ${post.hearts}</button>
+          </div>
+          <p style="font-size:0.88rem; color:#104066; line-height:1.45;">${escapeHtml(post.text)}</p>
+        `;
+        wallList.appendChild(item);
+      });
+
+      wallList.querySelectorAll("[data-heart-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = parseInt(btn.getAttribute("data-heart-idx"), 10);
+          posts[i].hearts += 1;
+          localStorage.setItem("lumiAeroCommunityPosts", JSON.stringify(posts));
+          renderPosts();
+        });
+      });
+    };
+
+    renderPosts();
+
+    wallForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("wall-name-input");
+      const msgInput = document.getElementById("wall-msg-input");
+      const author = (nameInput && nameInput.value.trim()) || "Aero Guest";
+      const text = msgInput && msgInput.value.trim();
+      if (!text) return;
+
+      posts.unshift({ author, text, hearts: 1 });
+      posts = posts.slice(0, 12);
+      localStorage.setItem("lumiAeroCommunityPosts", JSON.stringify(posts));
+      if (msgInput) msgInput.value = "";
+      renderPosts();
+    });
+  }
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

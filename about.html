@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Info — Miss Pixel // Project LumiAero</title>
+  <title>Community & Info — Miss Pixel // Project LumiAero</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Fullscreen Wallpaper + Swimming Clownfish, Yellow Tangs, Prism Butterflies & Poppable Bubbles -->
+  <!-- Fullscreen Wallpaper + Blue-Dominant Pastel Mint & Sakura Gradient + Bubbles -->
   <div id="wallpaper-stage" class="wallpaper-stage" aria-hidden="true"></div>
   <div class="wallpaper-overlay" aria-hidden="true"></div>
   <div id="aquatic-life-layer" aria-hidden="true"></div>
@@ -17,18 +17,18 @@
     <!-- 3D Glossy Aero Glass Top Navigation -->
     <header class="aero-top-dock">
       <a href="index.html" class="brand-cluster">
-        <div class="chrome-sphere" aria-hidden="true"></div>
+        <img src="icon-lumiaero-l.jpg" alt="Project LumiAero Icon" class="brand-avatar-img" />
         <div class="brand-meta">
-          <span class="title">MISS PIXEL // LUMIAERO</span>
-          <span class="subtitle">3D Aero Glass &amp; Aquatic Soundscape Hub</span>
+          <span class="title">MISS PIXEL // PROJECT LUMIAERO</span>
+          <span class="subtitle">Pastel Frutiger Aero &bull; Ambient Music &bull; Chill Hub</span>
         </div>
       </a>
       <nav aria-label="Primary Navigation">
         <ul class="nav-pill-group">
-        <li><a href="index.html" class="aero-pill">Aero Home</a></li>
-        <li><a href="gallery.html" class="aero-pill">Visual Gallery</a></li>
-        <li><a href="player.html" class="aero-pill">3D Media Player</a></li>
-        <li><a href="about.html" class="aero-pill active">System Info</a></li>
+          <li><a href="index.html" class="aero-pill">Aero Home</a></li>
+          <li><a href="player.html" class="aero-pill">3D Media Player</a></li>
+          <li><a href="gallery.html" class="aero-pill">Visual &amp; Drops</a></li>
+          <li><a href="about.html" class="aero-pill active">Community &amp; Info</a></li>
         </ul>
       </nav>
     </header>
@@ -37,7 +37,7 @@
         <div class="vista-titlebar">
           <div class="vista-title-left">
             <span class="status-led"></span>
-            <span>System_Properties.cpl — Miss Pixel // Project LumiAero</span>
+            <span>LumiAero_Community_Lounge.exe — Chill Wall &amp; Info</span>
           </div>
           <div class="vista-caption-btns" aria-hidden="true">
             <span class="cap-btn">_</span>
@@ -49,26 +49,40 @@
         <div class="window-content">
           <div class="hero-split">
             <div>
-              <span class="eyebrow-tag">PROJECT LUMIAERO &amp; FRUTIGER AERO</span>
-              <h1 class="hero-headline" style="font-size: 1.95rem;">About This 3D Aero Experience</h1>
+              <span class="eyebrow-tag">COZY SOCIAL SPACE &bull; NO PRESSURE</span>
+              <h1 class="hero-headline" style="font-size: 1.9rem;">LumiAero Chill Wall &amp; Concept</h1>
               <p class="hero-lead">
-                Created by <strong>Miss Pixel</strong> as an interactive 2006–2009 Frutiger Aero showcase featuring original instrumental music from <em>Project LumiAero</em>, customizable 3D media player shells, poppable soap bubbles, and swimming aquatic life.
+                Inspired by early MySpace profiles and calm relaxation spaces: leave a gentle note on the community wall, send pastel hearts, or explore our official TikTok and YouTube channels.
               </p>
+
+              <div style="margin-bottom: 18px;">
+                <strong style="font-size:0.86rem; color:#043257;">Chill Atmosphere Rooms:</strong>
+                <div class="room-chip-list">
+                  <span class="room-pill">☁️ Cloud Nine</span>
+                  <span class="room-pill">🌸 Soft Thoughts</span>
+                  <span class="room-pill">🫧 Low Pressure Zone</span>
+                  <span class="room-pill">💿 Vapor &amp; Wii Lounge</span>
+                </div>
+              </div>
+
               <div class="action-row">
-                <a href="index.html" class="aero-pill aero-pill-aqua">Return to Desktop</a>
-                <a href="player.html" class="aero-pill aero-pill-lime">Open 3D Player</a>
+                <a href="https://pro.tiktok.com/t/ZG9adh1nPLx3F-AxtJo/" target="_blank" rel="noopener noreferrer" class="aero-pill aero-pill-sakura">TikTok Profile</a>
+                <a href="https://youtube.com/@projectlumiaero?si=X3xJAEB6Egm15x0B" target="_blank" rel="noopener noreferrer" class="aero-pill aero-pill-aqua">YouTube Channel</a>
               </div>
             </div>
 
+            <!-- Interactive Community Wall / Guestbook -->
             <div class="aero-card">
-              <span class="card-badge-num">FEATURES INCLUDED</span>
-              <h3>Interactive Highlights</h3>
-              <ul style="padding-left: 18px; line-height: 1.8; font-size: 0.92rem; color: #13446b;">
-                <li><strong>Poppable Bubbles:</strong> Click any floating bubble for a gentle water-plop sound &amp; live counter.</li>
-                <li><strong>Aquatic Ambient Layer:</strong> Animated clownfish, yellow tangs, and prism butterflies.</li>
-                <li><strong>Custom Player Shells:</strong> Switch between Aqua Blue, Lime Bliss, and Crystal Chrome.</li>
-                <li><strong>Full Track Controls:</strong> Drag-to-seek timeline slider, -10s / +10s skip, volume, and MP3 download.</li>
-              </ul>
+              <span class="card-badge-num">COMMUNITY FEED</span>
+              <h3>Leave a Chill Vibe Note</h3>
+              <form id="lumi-wall-form" style="display:flex; flex-direction:column; gap:8px; margin: 10px 0 14px;">
+                <input type="text" id="wall-name-input" placeholder="Your nickname (e.g. Lina)" maxlength="32" style="padding:8px 12px; border-radius:10px; border:1px solid #fff; background:rgba(255,255,255,0.9); font-family:inherit; font-size:0.85rem;" />
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="wall-msg-input" placeholder="Share a calm thought or track feedback..." maxlength="140" required style="flex:1; padding:8px 12px; border-radius:10px; border:1px solid #fff; background:rgba(255,255,255,0.9); font-family:inherit; font-size:0.85rem;" />
+                  <button type="submit" class="aero-pill aero-pill-sakura" style="padding:8px 16px;">Post</button>
+                </div>
+              </form>
+              <div id="lumi-wall-list" style="max-height: 240px; overflow-y: auto; padding-right: 4px;"></div>
             </div>
           </div>
         </div>
@@ -76,18 +90,18 @@
     </main>
   </div>
 
-  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher & Bubble Counter -->
+  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher, Persistent Mini-Player & Bubble Counter -->
   <footer class="aero-taskbar">
     <div class="taskbar-left">
       <a href="index.html" class="start-orb-btn">
-        <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#4ce8ff,#0055bb);border:1px solid #fff;"></span>
-        AERO DESKTOP
+        <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7be6ff,#ff85c8);border:1px solid #fff;"></span>
+        LUMIAERO OS
       </a>
       <div class="wallpaper-switcher" aria-label="Wallpaper Theme Switcher">
         <button type="button" class="wp-chip wp-active" data-wallpaper="bg-reef-horizon.jpg">Reef Horizon</button>
-        <button type="button" class="wp-chip" data-wallpaper="bg-island-monitor.jpg">Island Display</button>
+        <button type="button" class="wp-chip" data-wallpaper="hero-fa-monitor.jpg">2007 Monitor</button>
         <button type="button" class="wp-chip" data-wallpaper="bg-bliss-skyline.jpg">Bliss Skyline</button>
-        <button type="button" class="wp-chip" data-wallpaper="art-glass-dolphin.jpg">Aqua Dolphin</button>
+        <button type="button" class="wp-chip" data-wallpaper="banner-lumiaero.jpg">LumiAero Sky</button>
       </div>
     </div>
     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
@@ -102,7 +116,7 @@
       <div class="system-tray">
         <span id="bubble-pop-count">BUBBLES POPPED: 0</span>
         <span>|</span>
-        <span id="tray-clock">16:22</span>
+        <span id="tray-clock">20:26</span>
       </div>
     </div>
   </footer>

@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Fullscreen Wallpaper + Swimming Clownfish, Yellow Tangs, Prism Butterflies & Poppable Bubbles -->
+  <!-- Fullscreen Wallpaper + Blue-Dominant Pastel Mint & Sakura Gradient + Bubbles -->
   <div id="wallpaper-stage" class="wallpaper-stage" aria-hidden="true"></div>
   <div class="wallpaper-overlay" aria-hidden="true"></div>
   <div id="aquatic-life-layer" aria-hidden="true"></div>
@@ -17,18 +17,18 @@
     <!-- 3D Glossy Aero Glass Top Navigation -->
     <header class="aero-top-dock">
       <a href="index.html" class="brand-cluster">
-        <div class="chrome-sphere" aria-hidden="true"></div>
+        <img src="icon-lumiaero-l.jpg" alt="Project LumiAero Icon" class="brand-avatar-img" />
         <div class="brand-meta">
-          <span class="title">MISS PIXEL // LUMIAERO</span>
-          <span class="subtitle">3D Aero Glass &amp; Aquatic Soundscape Hub</span>
+          <span class="title">MISS PIXEL // PROJECT LUMIAERO</span>
+          <span class="subtitle">Pastel Frutiger Aero &bull; Ambient Music &bull; Chill Hub</span>
         </div>
       </a>
       <nav aria-label="Primary Navigation">
         <ul class="nav-pill-group">
-        <li><a href="index.html" class="aero-pill">Aero Home</a></li>
-        <li><a href="gallery.html" class="aero-pill">Visual Gallery</a></li>
-        <li><a href="player.html" class="aero-pill active">3D Media Player</a></li>
-        <li><a href="about.html" class="aero-pill">System Info</a></li>
+          <li><a href="index.html" class="aero-pill">Aero Home</a></li>
+          <li><a href="player.html" class="aero-pill active">3D Media Player</a></li>
+          <li><a href="gallery.html" class="aero-pill">Visual &amp; Drops</a></li>
+          <li><a href="about.html" class="aero-pill">Community &amp; Info</a></li>
         </ul>
       </nav>
     </header>
@@ -37,7 +37,7 @@
         <div class="vista-titlebar">
           <div class="vista-title-left">
             <span class="status-led"></span>
-            <span>Project_LumiAero_Deck_v12.exe — Customizable 3D Audio Pod</span>
+            <span>Project_LumiAero_Deck_v14.exe — Customizable 3D Audio Pod</span>
           </div>
           <div class="vista-caption-btns" aria-hidden="true">
             <span class="cap-btn">_</span>
@@ -47,16 +47,17 @@
         </div>
 
         <div class="window-content">
-          <div style="text-align: center; max-width: 680px; margin: 0 auto 18px;">
+          <div style="text-align: center; max-width: 720px; margin: 0 auto 18px;">
             <span class="eyebrow-tag">PROJECT LUMIAERO // ORIGINAL INSTRUMENTALS</span>
             <h1 class="hero-headline" style="font-size: 1.95rem;">3D Glossy Media Player</h1>
             <p class="hero-lead" style="margin-bottom: 14px;">
-              Customize the player shell color below, drag the timeline slider or use <strong>-10s / +10s</strong> to scrub, or download any MP3 directly.
+              Switch between <strong>Aqua Blue</strong>, <strong>Sakura Pastel</strong>, <strong>Lime Bliss</strong>, and <strong>Crystal Chrome</strong> shells. Music keeps playing seamlessly even when you browse other pages!
             </p>
 
-            <!-- Player Skin Customizer -->
+            <!-- Player Skin Customizer including Sakura Pastel -->
             <div class="player-skin-bar" aria-label="Player Shell Color Customizer">
               <button type="button" class="skin-pill skin-active" data-player-skin="">Aqua Blue Shell</button>
+              <button type="button" class="skin-pill" data-player-skin="skin-sakura">Sakura Pastel Shell</button>
               <button type="button" class="skin-pill" data-player-skin="skin-lime">Lime Bliss Shell</button>
               <button type="button" class="skin-pill" data-player-skin="skin-chrome">Crystal Chrome Shell</button>
             </div>
@@ -95,7 +96,7 @@
                 </div>
               </div>
 
-              <!-- 3D Tactile Chrome/Aqua Buttons + Skip -10s/+10s + Volume -->
+              <!-- 3D Tactile Buttons + Skip -10s/+10s + Volume -->
               <div class="transport-deck">
                 <button type="button" id="btn-prev" class="orb-ctrl" aria-label="Previous Track">PREV</button>
                 <button type="button" id="btn-rw" class="orb-ctrl" aria-label="Rewind 10 seconds">-10s</button>
@@ -141,18 +142,18 @@
     </main>
   </div>
 
-  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher & Bubble Counter -->
+  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher, Persistent Mini-Player & Bubble Counter -->
   <footer class="aero-taskbar">
     <div class="taskbar-left">
       <a href="index.html" class="start-orb-btn">
-        <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#4ce8ff,#0055bb);border:1px solid #fff;"></span>
-        AERO DESKTOP
+        <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7be6ff,#ff85c8);border:1px solid #fff;"></span>
+        LUMIAERO OS
       </a>
       <div class="wallpaper-switcher" aria-label="Wallpaper Theme Switcher">
         <button type="button" class="wp-chip wp-active" data-wallpaper="bg-reef-horizon.jpg">Reef Horizon</button>
-        <button type="button" class="wp-chip" data-wallpaper="bg-island-monitor.jpg">Island Display</button>
+        <button type="button" class="wp-chip" data-wallpaper="hero-fa-monitor.jpg">2007 Monitor</button>
         <button type="button" class="wp-chip" data-wallpaper="bg-bliss-skyline.jpg">Bliss Skyline</button>
-        <button type="button" class="wp-chip" data-wallpaper="art-glass-dolphin.jpg">Aqua Dolphin</button>
+        <button type="button" class="wp-chip" data-wallpaper="banner-lumiaero.jpg">LumiAero Sky</button>
       </div>
     </div>
     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
@@ -167,7 +168,7 @@
       <div class="system-tray">
         <span id="bubble-pop-count">BUBBLES POPPED: 0</span>
         <span>|</span>
-        <span id="tray-clock">16:22</span>
+        <span id="tray-clock">20:26</span>
       </div>
     </div>
   </footer>
