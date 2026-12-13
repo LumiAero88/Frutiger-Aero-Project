@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aero Home — Miss Pixel // Aero Glass Studio</title>
+  <title>Aero Home — Miss Pixel // Project LumiAero</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Photorealistic Fullscreen Wallpaper Stage -->
+  <!-- Fullscreen Wallpaper + Swimming Clownfish, Yellow Tangs, Prism Butterflies & Poppable Bubbles -->
   <div id="wallpaper-stage" class="wallpaper-stage" aria-hidden="true"></div>
   <div class="wallpaper-overlay" aria-hidden="true"></div>
-  <div id="ambient-orbs" aria-hidden="true"></div>
+  <div id="aquatic-life-layer" aria-hidden="true"></div>
+  <div id="bubble-field" aria-hidden="true"></div>
 
   <div class="desktop-shell">
     <!-- 3D Glossy Aero Glass Top Navigation -->
@@ -18,8 +19,8 @@
       <a href="index.html" class="brand-cluster">
         <div class="chrome-sphere" aria-hidden="true"></div>
         <div class="brand-meta">
-          <span class="title">MISS PIXEL // AERO GLASS</span>
-          <span class="subtitle">3D Skeuomorphic Web Interface &bull; 2006–2009 Edition</span>
+          <span class="title">MISS PIXEL // LUMIAERO</span>
+          <span class="subtitle">3D Aero Glass &amp; Aquatic Soundscape Hub</span>
         </div>
       </a>
       <nav aria-label="Primary Navigation">
@@ -32,12 +33,11 @@
       </nav>
     </header>
     <main>
-      <!-- Main Windows Vista / 7 Translucent Glass Window -->
       <section class="aero-glass-window">
         <div class="vista-titlebar">
           <div class="vista-title-left">
             <span class="status-led"></span>
-            <span>AeroGlass_Workspace.exe — Miss Pixel Edition</span>
+            <span>Project_LumiAero_Workspace.exe — Interactive 3D Edition</span>
           </div>
           <div class="vista-caption-btns" aria-hidden="true">
             <span class="cap-btn">_</span>
@@ -49,13 +49,13 @@
         <div class="window-content">
           <div class="hero-split">
             <div>
-              <span class="eyebrow-tag">3D TRANSLUCENT UI &bull; SPECULAR GLASS &bull; 2007</span>
+              <span class="eyebrow-tag">3D TRANSLUCENT UI &bull; AQUATIC LIFE &bull; LUMIAERO</span>
               <h1 class="hero-headline">Tactile 3D Glass &amp; Aquatic Futurism</h1>
               <p class="hero-lead">
-                Designed around authentic mid-2000s skeuomorphic depth: layered refractive glass panels, beveled specular highlights, reflective surfaces, and photorealistic Frutiger Aero horizons. Switch the live desktop wallpaper anytime using the Aero Taskbar at the bottom.
+                Welcome to <strong>Miss Pixel's</strong> Frutiger Aero world—complete with swimming clownfish, yellow tangs, prism butterflies, and interactive soap bubbles you can click to pop. Jump into the <strong>3D Media Player</strong> to listen to or download original <em>Project LumiAero</em> tracks.
               </p>
               <div class="action-row">
-                <a href="player.html" class="aero-pill aero-pill-aqua">Open 3D Media Player</a>
+                <a href="player.html" class="aero-pill aero-pill-aqua">Launch 3D Media Player</a>
                 <a href="gallery.html" class="aero-pill aero-pill-lime">Browse Visual Archive</a>
               </div>
             </div>
@@ -74,39 +74,38 @@
         </div>
       </section>
 
-      <!-- Three 3D Glass Pillars -->
       <section class="grid-3">
         <article class="aero-card">
-          <span class="card-badge-num">LAYER 01</span>
-          <h3>Refractive Aero Glass</h3>
+          <span class="card-badge-num">INTERACTIVE 01</span>
+          <h3>Poppable Soap Bubbles</h3>
           <p>
-            Multi-layered translucent frosted panels with crisp 1px white specular borders, diagonal light reflections, and deep ambient shadows over live wallpapers.
+            Click or tap any floating iridescent soap bubble drifting across the screen to pop it with a crisp aquatic sound effect.
           </p>
         </article>
 
         <article class="aero-card">
-          <span class="card-badge-num">LAYER 02</span>
-          <h3>Sculpted 3D Controls</h3>
+          <span class="card-badge-num">INTERACTIVE 02</span>
+          <h3>Customizable 3D Player</h3>
           <p>
-            Glossy two-tone pill buttons, chrome sphere emblems, and tactile transport controls inspired by Windows Vista, Windows Media Player 11, and early-2000s hardware.
+            Switch between Aqua Blue, Lime Bliss, and Crystal Chrome player skins, scrub smoothly through tracks, adjust volume, or download MP3s.
           </p>
         </article>
 
         <article class="aero-card">
-          <span class="card-badge-num">LAYER 03</span>
-          <h3>Futuristic Audio Pod</h3>
+          <span class="card-badge-num">INTERACTIVE 03</span>
+          <h3>Living Reef &amp; Sky</h3>
           <p>
-            Includes a dedicated 3D metallic-aqua media player with a curved LCD glass visor, live spectrum bars, and support for your own instrumental MP3 tracks.
+            Clownfish, yellow tangs, and prism butterflies glide behind frosted Vista glass panels over four switchable desktop wallpapers.
           </p>
         </article>
       </section>
     </main>
   </div>
 
-  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher -->
+  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher & Bubble Counter -->
   <footer class="aero-taskbar">
     <div class="taskbar-left">
-      <a href="index.html" class="start-orb-btn" style="text-decoration:none;">
+      <a href="index.html" class="start-orb-btn">
         <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#4ce8ff,#0055bb);border:1px solid #fff;"></span>
         AERO DESKTOP
       </a>
@@ -118,9 +117,9 @@
       </div>
     </div>
     <div class="system-tray">
-      <span>AERO GLASS: ON</span>
+      <span id="bubble-pop-count">BUBBLES POPPED: 0</span>
       <span>|</span>
-      <span id="tray-clock">15:30</span>
+      <span id="tray-clock">16:10</span>
     </div>
   </footer>
 

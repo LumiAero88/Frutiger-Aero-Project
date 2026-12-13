@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visual Gallery — Miss Pixel // Aero Glass Studio</title>
+  <title>Visual Gallery — Miss Pixel // Project LumiAero</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Photorealistic Fullscreen Wallpaper Stage -->
+  <!-- Fullscreen Wallpaper + Swimming Clownfish, Yellow Tangs, Prism Butterflies & Poppable Bubbles -->
   <div id="wallpaper-stage" class="wallpaper-stage" aria-hidden="true"></div>
   <div class="wallpaper-overlay" aria-hidden="true"></div>
-  <div id="ambient-orbs" aria-hidden="true"></div>
+  <div id="aquatic-life-layer" aria-hidden="true"></div>
+  <div id="bubble-field" aria-hidden="true"></div>
 
   <div class="desktop-shell">
     <!-- 3D Glossy Aero Glass Top Navigation -->
@@ -18,8 +19,8 @@
       <a href="index.html" class="brand-cluster">
         <div class="chrome-sphere" aria-hidden="true"></div>
         <div class="brand-meta">
-          <span class="title">MISS PIXEL // AERO GLASS</span>
-          <span class="subtitle">3D Skeuomorphic Web Interface &bull; 2006–2009 Edition</span>
+          <span class="title">MISS PIXEL // LUMIAERO</span>
+          <span class="subtitle">3D Aero Glass &amp; Aquatic Soundscape Hub</span>
         </div>
       </a>
       <nav aria-label="Primary Navigation">
@@ -102,10 +103,10 @@
     </main>
   </div>
 
-  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher -->
+  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher & Bubble Counter -->
   <footer class="aero-taskbar">
     <div class="taskbar-left">
-      <a href="index.html" class="start-orb-btn" style="text-decoration:none;">
+      <a href="index.html" class="start-orb-btn">
         <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#4ce8ff,#0055bb);border:1px solid #fff;"></span>
         AERO DESKTOP
       </a>
@@ -117,9 +118,9 @@
       </div>
     </div>
     <div class="system-tray">
-      <span>AERO GLASS: ON</span>
+      <span id="bubble-pop-count">BUBBLES POPPED: 0</span>
       <span>|</span>
-      <span id="tray-clock">15:30</span>
+      <span id="tray-clock">16:10</span>
     </div>
   </footer>
 

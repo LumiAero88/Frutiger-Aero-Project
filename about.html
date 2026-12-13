@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Info — Miss Pixel // Aero Glass Studio</title>
+  <title>System Info — Miss Pixel // Project LumiAero</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Photorealistic Fullscreen Wallpaper Stage -->
+  <!-- Fullscreen Wallpaper + Swimming Clownfish, Yellow Tangs, Prism Butterflies & Poppable Bubbles -->
   <div id="wallpaper-stage" class="wallpaper-stage" aria-hidden="true"></div>
   <div class="wallpaper-overlay" aria-hidden="true"></div>
-  <div id="ambient-orbs" aria-hidden="true"></div>
+  <div id="aquatic-life-layer" aria-hidden="true"></div>
+  <div id="bubble-field" aria-hidden="true"></div>
 
   <div class="desktop-shell">
     <!-- 3D Glossy Aero Glass Top Navigation -->
@@ -18,8 +19,8 @@
       <a href="index.html" class="brand-cluster">
         <div class="chrome-sphere" aria-hidden="true"></div>
         <div class="brand-meta">
-          <span class="title">MISS PIXEL // AERO GLASS</span>
-          <span class="subtitle">3D Skeuomorphic Web Interface &bull; 2006–2009 Edition</span>
+          <span class="title">MISS PIXEL // LUMIAERO</span>
+          <span class="subtitle">3D Aero Glass &amp; Aquatic Soundscape Hub</span>
         </div>
       </a>
       <nav aria-label="Primary Navigation">
@@ -36,7 +37,7 @@
         <div class="vista-titlebar">
           <div class="vista-title-left">
             <span class="status-led"></span>
-            <span>System_Properties.cpl — Miss Pixel Aero Studio</span>
+            <span>System_Properties.cpl — Miss Pixel // Project LumiAero</span>
           </div>
           <div class="vista-caption-btns" aria-hidden="true">
             <span class="cap-btn">_</span>
@@ -48,25 +49,26 @@
         <div class="window-content">
           <div class="hero-split">
             <div>
-              <span class="eyebrow-tag">ARCHITECTURE &amp; DESIGN SPEC</span>
-              <h1 class="hero-headline" style="font-size: 1.95rem;">About This 3D Aero Build</h1>
+              <span class="eyebrow-tag">PROJECT LUMIAERO &amp; FRUTIGER AERO</span>
+              <h1 class="hero-headline" style="font-size: 1.95rem;">About This 3D Aero Experience</h1>
               <p class="hero-lead">
-                This static site recreates the tactile depth, glass reflections, and optimistic futurism of 2006–2009 user interfaces using pure HTML5, layered CSS3 gradients, backdrop blur filters, and lightweight JavaScript.
+                Created by <strong>Miss Pixel</strong> as an interactive 2006–2009 Frutiger Aero showcase featuring original instrumental music from <em>Project LumiAero</em>, customizable 3D media player shells, poppable soap bubbles, and swimming aquatic life.
               </p>
               <div class="action-row">
                 <a href="index.html" class="aero-pill aero-pill-aqua">Return to Desktop</a>
-                <a href="player.html" class="aero-pill">Launch 3D Player</a>
+                <a href="player.html" class="aero-pill aero-pill-lime">Open 3D Player</a>
               </div>
             </div>
 
             <div class="aero-card">
-              <span class="card-badge-num">GITHUB PAGES READY</span>
-              <h3>Deployment Steps</h3>
-              <ol style="padding-left: 18px; line-height: 1.75; font-size: 0.92rem; color: #13446b;">
-                <li>Extract all files from the ZIP archive so <code>index.html</code> sits in the root folder.</li>
-                <li>Upload all files and folders (<code>css/</code>, <code>js/</code>, <code>assets/</code>) to your GitHub repository.</li>
-                <li>Open <strong>Settings &rarr; Pages</strong>, select branch <code>main</code> (<code>/root</code>), and click <strong>Save</strong>.</li>
-              </ol>
+              <span class="card-badge-num">FEATURES INCLUDED</span>
+              <h3>Interactive Highlights</h3>
+              <ul style="padding-left: 18px; line-height: 1.8; font-size: 0.92rem; color: #13446b;">
+                <li><strong>Poppable Bubbles:</strong> Click any floating bubble for a gentle water-plop sound &amp; live counter.</li>
+                <li><strong>Aquatic Ambient Layer:</strong> Animated clownfish, yellow tangs, and prism butterflies.</li>
+                <li><strong>Custom Player Shells:</strong> Switch between Aqua Blue, Lime Bliss, and Crystal Chrome.</li>
+                <li><strong>Full Track Controls:</strong> Drag-to-seek timeline slider, -10s / +10s skip, volume, and MP3 download.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -74,10 +76,10 @@
     </main>
   </div>
 
-  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher -->
+  <!-- Bottom 3D Aero Glass Taskbar with Live Wallpaper Switcher & Bubble Counter -->
   <footer class="aero-taskbar">
     <div class="taskbar-left">
-      <a href="index.html" class="start-orb-btn" style="text-decoration:none;">
+      <a href="index.html" class="start-orb-btn">
         <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#4ce8ff,#0055bb);border:1px solid #fff;"></span>
         AERO DESKTOP
       </a>
@@ -89,9 +91,9 @@
       </div>
     </div>
     <div class="system-tray">
-      <span>AERO GLASS: ON</span>
+      <span id="bubble-pop-count">BUBBLES POPPED: 0</span>
       <span>|</span>
-      <span id="tray-clock">15:30</span>
+      <span id="tray-clock">16:10</span>
     </div>
   </footer>
 
