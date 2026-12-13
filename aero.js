@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MISS PIXEL // AERO GLASS STUDIO ENGINE
+   MISS PIXEL // PROJECT LUMIAERO — AERO GLASS STUDIO ENGINE
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -33,7 +33,7 @@ function initAmbientOrbs() {
   }
 }
 
-/* 2. Live Desktop Wallpaper Switcher (Persists across pages via localStorage) */
+/* 2. Live Desktop Wallpaper Switcher */
 function initWallpaperSwitcher() {
   const stage = document.getElementById("wallpaper-stage");
   const chips = document.querySelectorAll("[data-wallpaper]");
@@ -74,62 +74,41 @@ function initSystemTrayClock() {
   setInterval(update, 15000);
 }
 
-/* 4. Futuristic 2007 Media Player (Supports local MP3s + Pure Electronic Aquatic Synth Loop) */
+/* 4. Futuristic 2007 Media Player (Project LumiAero Tracks) */
 function initFuturisticPlayer() {
   const chassis = document.getElementById("futuristic-player");
   if (!chassis) return;
 
   const tracks = [
     {
-      title: "01. Crystal Reef Horizon (Instrumental)",
-      artist: "Miss Pixel // 2007 Aquatic & Glass Synth",
-      duration: "02:30",
-      file: "track1.mp3",
-      chords: [
-        [261.63, 329.63, 392.00, 493.88],
-        [220.00, 261.63, 329.63, 392.00],
-        [174.61, 220.00, 261.63, 329.63],
-        [196.00, 246.94, 293.66, 392.00]
-      ]
+      title: "01. Echo of Aero",
+      artist: "Project LumiAero // Instrumental",
+      duration: "01:55",
+      file: "track1.mp3"
     },
     {
-      title: "02. Aero Glass Plaza (Instrumental)",
-      artist: "Miss Pixel // Wii Menu & Y2K Ambient",
-      duration: "02:15",
-      file: "track2.mp3",
-      chords: [
-        [293.66, 349.23, 440.00, 523.25],
-        [196.00, 246.94, 293.66, 349.23],
-        [261.63, 329.63, 392.00, 493.88],
-        [220.00, 277.18, 329.63, 440.00]
-      ]
+      title: "02. Fantasy Ambience",
+      artist: "Project LumiAero // Instrumental",
+      duration: "02:32",
+      file: "track2.mp3"
     },
     {
-      title: "03. Liquid Sunlight 2008 (Instrumental)",
-      artist: "Miss Pixel // Glossy Electronic Chillout",
-      duration: "02:45",
-      file: "track3.mp3",
-      chords: [
-        [174.61, 220.00, 261.63, 349.23],
-        [196.00, 246.94, 293.66, 392.00],
-        [220.00, 261.63, 329.63, 440.00],
-        [261.63, 329.63, 392.00, 523.25]
-      ]
+      title: "03. Ikigai",
+      artist: "Project LumiAero // Instrumental",
+      duration: "02:39",
+      file: "track3.mp3"
     }
   ];
 
   let currentIdx = 0;
   let playing = false;
   let audioObj = new Audio();
-  let synthMode = false;
-  let ctx = null;
-  let synthInterval = null;
   let vizInterval = null;
-  let elapsed = 0;
 
   const titleEl = document.getElementById("lcd-title");
   const artistEl = document.getElementById("lcd-artist");
   const clockEl = document.getElementById("lcd-time");
+  const grooveEl = document.querySelector(".scrubber-groove");
   const glowEl = document.getElementById("scrubber-glow");
   const playBtn = document.getElementById("btn-play");
   const stopBtn = document.getElementById("btn-stop");
@@ -138,28 +117,49 @@ function initFuturisticPlayer() {
   const rows = document.querySelectorAll(".track-row");
   const bars = document.querySelectorAll(".spec-bar");
 
+  function formatSecs(sec) {
+    if (!sec || isNaN(sec) || !isFinite(sec)) return "00:00";
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(Math.floor(sec % 60)).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function renderTime() {
+    const cur = audioObj ? audioObj.currentTime : 0;
+    const dur = audioObj && audioObj.duration && isFinite(audioObj.duration)
+      ? audioObj.duration
+      : null;
+
+    const totalStr = dur ? formatSecs(dur) : tracks[currentIdx].duration;
+    clockEl.textContent = `${formatSecs(cur)} / ${totalStr}`;
+
+    if (dur && dur > 0) {
+      glowEl.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+    } else {
+      glowEl.style.width = "0%";
+    }
+  }
+
   function selectTrack(idx) {
     currentIdx = (idx + tracks.length) % tracks.length;
     const tr = tracks[currentIdx];
     titleEl.textContent = tr.title;
     artistEl.textContent = tr.artist;
-    elapsed = 0;
-    renderTime();
 
     rows.forEach((r, i) => r.classList.toggle("is-active", i === currentIdx));
 
     haltEngine();
     audioObj = new Audio(tr.file);
-    synthMode = false;
+    audioObj.preload = "metadata";
 
-    audioObj.addEventListener("error", () => {
-      synthMode = true;
-    });
-
+    audioObj.addEventListener("loadedmetadata", renderTime);
+    audioObj.addEventListener("timeupdate", renderTime);
     audioObj.addEventListener("ended", () => {
       selectTrack(currentIdx + 1);
       beginPlay();
     });
+
+    renderTime();
   }
 
   function beginPlay() {
@@ -167,15 +167,9 @@ function initFuturisticPlayer() {
     playBtn.textContent = "PAUSE";
     playBtn.style.fontSize = "0.78rem";
     startBars();
-
-    if (!synthMode) {
-      audioObj.play().catch(() => {
-        synthMode = true;
-        runSynth();
-      });
-    } else {
-      runSynth();
-    }
+    audioObj.play().catch((err) => {
+      console.warn("Playback waiting for user gesture or file:", err);
+    });
   }
 
   function pausePlay() {
@@ -183,11 +177,7 @@ function initFuturisticPlayer() {
     playBtn.textContent = "PLAY";
     playBtn.style.fontSize = "0.86rem";
     stopBars();
-    if (!synthMode) audioObj.pause();
-    if (synthInterval) {
-      clearInterval(synthInterval);
-      synthInterval = null;
-    }
+    if (audioObj) audioObj.pause();
   }
 
   function haltEngine() {
@@ -199,62 +189,7 @@ function initFuturisticPlayer() {
       audioObj.pause();
       audioObj.currentTime = 0;
     }
-    if (synthInterval) {
-      clearInterval(synthInterval);
-      synthInterval = null;
-    }
-    elapsed = 0;
     renderTime();
-  }
-
-  function runSynth() {
-    if (!ctx) {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      ctx = new AudioContext();
-    }
-    if (ctx.state === "suspended") ctx.resume();
-
-    let step = 0;
-    const triggerChord = () => {
-      if (!playing) return;
-      const seq = tracks[currentIdx].chords;
-      const chord = seq[step % seq.length];
-      const now = ctx.currentTime;
-
-      chord.forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = i % 2 === 0 ? "sine" : "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.032, now + 0.24);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.5);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + i * 0.05);
-        osc.stop(now + 1.55);
-      });
-
-      step++;
-      elapsed += 1.6;
-      renderTime();
-    };
-
-    triggerChord();
-    synthInterval = setInterval(triggerChord, 1600);
-  }
-
-  function renderTime() {
-    const secs = !synthMode && audioObj && !isNaN(audioObj.currentTime) && audioObj.currentTime > 0
-      ? Math.floor(audioObj.currentTime)
-      : Math.floor(elapsed);
-
-    const mm = String(Math.floor(secs / 60)).padStart(2, "0");
-    const ss = String(secs % 60).padStart(2, "0");
-    clockEl.textContent = `${mm}:${ss} / ${tracks[currentIdx].duration}`;
-    glowEl.style.width = `${Math.min(100, (secs % 150) / 1.5)}%`;
   }
 
   function startBars() {
@@ -263,8 +198,7 @@ function initFuturisticPlayer() {
       bars.forEach((b) => {
         b.style.height = `${Math.floor(Math.random() * 82) + 14}%`;
       });
-      if (!synthMode && playing) renderTime();
-    }, 150);
+    }, 140);
   }
 
   function stopBars() {
@@ -273,6 +207,16 @@ function initFuturisticPlayer() {
       vizInterval = null;
     }
     bars.forEach((b) => (b.style.height = "16%"));
+  }
+
+  if (grooveEl) {
+    grooveEl.addEventListener("click", (e) => {
+      if (!audioObj || !audioObj.duration || !isFinite(audioObj.duration)) return;
+      const rect = grooveEl.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audioObj.currentTime = ratio * audioObj.duration;
+      renderTime();
+    });
   }
 
   playBtn.addEventListener("click", () => (playing ? pausePlay() : beginPlay()));
