@@ -1,16 +1,382 @@
 /* ==========================================================================
-   MISS PIXEL // PROJECT LUMIAERO — DELUXE INTERACTIVE ENGINE
+   MISS PIXEL // PROJECT LUMIAERO — SEAMLESS AUDIO & AERO ENGINE
    ========================================================================== */
+
+const LUMIAERO_TRACKS = [
+  {
+    title: "01. Echo of Aero",
+    shortTitle: "01. Echo of Aero",
+    artist: "Project LumiAero // Instrumental",
+    duration: "01:55",
+    file: "track1.mp3",
+    cover: "art-glass-dolphin.jpg"
+  },
+  {
+    title: "02. Fantasy Ambience",
+    shortTitle: "02. Fantasy Ambience",
+    artist: "Project LumiAero // Instrumental",
+    duration: "02:32",
+    file: "track2.mp3",
+    cover: "bg-bliss-skyline.jpg"
+  },
+  {
+    title: "03. Ikigai",
+    shortTitle: "03. Ikigai",
+    artist: "Project LumiAero // Instrumental",
+    duration: "02:39",
+    file: "track3.mp3",
+    cover: "art-prism-butterfly.jpg"
+  }
+];
+
+/* Persistent Global Audio State (Never destroyed when switching pages!) */
+const AeroAudioStore = {
+  audio: new Audio(),
+  currentIdx: 0,
+  playing: false,
+  isSeeking: false,
+  vizInterval: null,
+  initialized: false
+};
 
 document.addEventListener("DOMContentLoaded", () => {
   initPoppableBubbles();
   initAquaticLifeAndButterflies();
   initWallpaperSwitcher();
   initSystemTrayClock();
-  initDeluxeMediaPlayer();
+  initPersistentAudioEngine();
+  bindPlayerPageUI();
+  initSeamlessNavigation();
 });
 
-/* 1. Interactive Poppable Iridescent Soap Bubbles (with soft water-plop sound) */
+/* 1. Seamless Navigation: Swaps <main> smoothly so music, bubbles & fish NEVER stop */
+function initSeamlessNavigation() {
+  document.addEventListener("click", async (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+    if (link.hasAttribute("download") || link.target === "_blank") return;
+
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("http") || href.startsWith("#") || href.startsWith("mailto:")) return;
+
+    // Only intercept internal HTML pages
+    if (href.endsWith(".html") || href === "./" || href === "/") {
+      e.preventDefault();
+      await navigateToPage(href, true);
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+    const file = window.location.pathname.split("/").pop() || "index.html";
+    navigateToPage(file, false);
+  });
+}
+
+async function navigateToPage(url, pushHistory = true) {
+  const mainEl = document.querySelector("main");
+  if (!mainEl) {
+    window.location.href = url;
+    return;
+  }
+
+  try {
+    mainEl.classList.add("page-swapping");
+    const response = await fetch(url);
+    if (!response.ok) {
+      window.location.href = url;
+      return;
+    }
+    const htmlText = await response.text();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlText, "text/html");
+    const newMain = doc.querySelector("main");
+
+    if (!newMain) {
+      window.location.href = url;
+      return;
+    }
+
+    // Swap main content & page title
+    mainEl.innerHTML = newMain.innerHTML;
+    document.title = doc.title;
+
+    if (pushHistory) {
+      window.history.pushState({}, "", url);
+    }
+
+    // Update active pill in top navigation
+    const targetFile = url.split("/").pop() || "index.html";
+    document.querySelectorAll(".nav-pill-group .aero-pill").forEach((pill) => {
+      const pillHref = pill.getAttribute("href");
+      pill.classList.toggle("active", pillHref === targetFile);
+    });
+
+    // Re-bind full 3D Media Player controls if user navigated to player.html
+    bindPlayerPageUI();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    window.location.href = url;
+  } finally {
+    setTimeout(() => mainEl.classList.remove("page-swapping"), 60);
+  }
+}
+
+/* 2. Persistent Audio Engine + Taskbar Mini-Player Sync */
+function formatSecs(sec) {
+  if (!sec || isNaN(sec) || !isFinite(sec)) return "00:00";
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(Math.floor(sec % 60)).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function initPersistentAudioEngine() {
+  if (AeroAudioStore.initialized) return;
+  AeroAudioStore.initialized = true;
+
+  const audio = AeroAudioStore.audio;
+  audio.preload = "metadata";
+  audio.volume = 0.85;
+
+  audio.addEventListener("loadedmetadata", syncAllPlayerUI);
+  audio.addEventListener("timeupdate", syncAllPlayerUI);
+  audio.addEventListener("ended", () => {
+    selectGlobalTrack(AeroAudioStore.currentIdx + 1, true);
+  });
+
+  // Load first track metadata without auto-playing until user clicks Play
+  loadGlobalTrack(0, false);
+
+  // Taskbar Mini-Player Buttons
+  const miniPlay = document.getElementById("mini-play-btn");
+  const miniNext = document.getElementById("mini-next-btn");
+
+  if (miniPlay) {
+    miniPlay.addEventListener("click", () => {
+      toggleGlobalPlay();
+    });
+  }
+  if (miniNext) {
+    miniNext.addEventListener("click", () => {
+      selectGlobalTrack(AeroAudioStore.currentIdx + 1, true);
+    });
+  }
+
+  syncAllPlayerUI();
+}
+
+function loadGlobalTrack(idx, autoPlay) {
+  AeroAudioStore.currentIdx = (idx + LUMIAERO_TRACKS.length) % LUMIAERO_TRACKS.length;
+  const tr = LUMIAERO_TRACKS[AeroAudioStore.currentIdx];
+
+  AeroAudioStore.audio.pause();
+  AeroAudioStore.audio.src = tr.file;
+  AeroAudioStore.audio.currentTime = 0;
+
+  if (autoPlay) {
+    playGlobalAudio();
+  } else {
+    AeroAudioStore.playing = false;
+    stopVisualizerBars();
+    syncAllPlayerUI();
+  }
+}
+
+function selectGlobalTrack(idx, autoPlay) {
+  loadGlobalTrack(idx, autoPlay);
+}
+
+function playGlobalAudio() {
+  AeroAudioStore.playing = true;
+  startVisualizerBars();
+  AeroAudioStore.audio.play().catch((err) => console.warn("Audio play waiting:", err));
+  syncAllPlayerUI();
+}
+
+function pauseGlobalAudio() {
+  AeroAudioStore.playing = false;
+  stopVisualizerBars();
+  AeroAudioStore.audio.pause();
+  syncAllPlayerUI();
+}
+
+function stopGlobalAudio() {
+  AeroAudioStore.playing = false;
+  stopVisualizerBars();
+  AeroAudioStore.audio.pause();
+  AeroAudioStore.audio.currentTime = 0;
+  syncAllPlayerUI();
+}
+
+function toggleGlobalPlay() {
+  if (AeroAudioStore.playing) {
+    pauseGlobalAudio();
+  } else {
+    playGlobalAudio();
+  }
+}
+
+function startVisualizerBars() {
+  if (AeroAudioStore.vizInterval) clearInterval(AeroAudioStore.vizInterval);
+  AeroAudioStore.vizInterval = setInterval(() => {
+    const bars = document.querySelectorAll(".spec-bar");
+    if (!bars.length) return;
+    bars.forEach((b) => {
+      b.style.height = `${Math.floor(Math.random() * 82) + 14}%`;
+    });
+  }, 140);
+}
+
+function stopVisualizerBars() {
+  if (AeroAudioStore.vizInterval) {
+    clearInterval(AeroAudioStore.vizInterval);
+    AeroAudioStore.vizInterval = null;
+  }
+  document.querySelectorAll(".spec-bar").forEach((b) => (b.style.height = "16%"));
+}
+
+/* Synchronizes both the Taskbar Mini-Player AND the Full 3D Media Player (when open) */
+function syncAllPlayerUI() {
+  const tr = LUMIAERO_TRACKS[AeroAudioStore.currentIdx];
+  const audio = AeroAudioStore.audio;
+  const cur = audio ? audio.currentTime : 0;
+  const dur = audio && audio.duration && isFinite(audio.duration) ? audio.duration : null;
+
+  // 1. Taskbar Mini-Player
+  const miniTitle = document.getElementById("mini-track-title");
+  const miniPlay = document.getElementById("mini-play-btn");
+  const miniDot = document.getElementById("mini-eq-dot");
+
+  if (miniTitle) miniTitle.textContent = tr.shortTitle;
+  if (miniPlay) miniPlay.textContent = AeroAudioStore.playing ? "❚❚" : "▶";
+  if (miniDot) miniDot.classList.toggle("is-playing", AeroAudioStore.playing);
+
+  // 2. Full 3D Player Page Elements (if currently on player.html)
+  const titleEl = document.getElementById("lcd-title");
+  const artistEl = document.getElementById("lcd-artist");
+  const coverEl = document.getElementById("lcd-cover");
+  const clockEl = document.getElementById("lcd-time");
+  const seekSlider = document.getElementById("seek-slider");
+  const playBtn = document.getElementById("btn-play");
+  const rows = document.querySelectorAll(".track-row");
+
+  if (titleEl) titleEl.textContent = tr.title;
+  if (artistEl) artistEl.textContent = tr.artist;
+  if (coverEl && !coverEl.src.endsWith(tr.cover)) coverEl.src = tr.cover;
+  if (playBtn) playBtn.textContent = AeroAudioStore.playing ? "PAUSE" : "PLAY";
+
+  if (clockEl) {
+    const totalStr = dur ? formatSecs(dur) : tr.duration;
+    clockEl.textContent = `${formatSecs(cur)} / ${totalStr}`;
+  }
+
+  if (seekSlider && !AeroAudioStore.isSeeking) {
+    if (dur && dur > 0) {
+      seekSlider.max = Math.floor(dur);
+      seekSlider.value = Math.floor(cur);
+    } else {
+      seekSlider.value = 0;
+    }
+  }
+
+  if (rows.length) {
+    rows.forEach((r, i) => r.classList.toggle("is-active", i === AeroAudioStore.currentIdx));
+  }
+}
+
+/* Re-binds controls whenever player.html is loaded or navigated into */
+function bindPlayerPageUI() {
+  const chassis = document.getElementById("futuristic-player");
+  if (!chassis) return;
+
+  // Restore saved player shell skin
+  const skinPills = document.querySelectorAll("[data-player-skin]");
+  const savedSkin = localStorage.getItem("missPixelPlayerSkin");
+  if (savedSkin !== null) {
+    chassis.className = `futuristic-player-chassis ${savedSkin}`.trim();
+    skinPills.forEach((p) => p.classList.toggle("skin-active", p.getAttribute("data-player-skin") === savedSkin));
+  }
+
+  skinPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const skinClass = pill.getAttribute("data-player-skin");
+      chassis.className = `futuristic-player-chassis ${skinClass}`.trim();
+      localStorage.setItem("missPixelPlayerSkin", skinClass);
+      skinPills.forEach((p) => p.classList.remove("skin-active"));
+      pill.classList.add("skin-active");
+    });
+  });
+
+  const seekSlider = document.getElementById("seek-slider");
+  const volSlider = document.getElementById("vol-slider");
+  const playBtn = document.getElementById("btn-play");
+  const stopBtn = document.getElementById("btn-stop");
+  const prevBtn = document.getElementById("btn-prev");
+  const nextBtn = document.getElementById("btn-next");
+  const rwBtn = document.getElementById("btn-rw");
+  const ffBtn = document.getElementById("btn-ff");
+  const rows = document.querySelectorAll(".track-row");
+
+  if (volSlider) {
+    volSlider.value = AeroAudioStore.audio.volume;
+    volSlider.addEventListener("input", () => {
+      AeroAudioStore.audio.volume = parseFloat(volSlider.value);
+    });
+  }
+
+  if (seekSlider) {
+    seekSlider.addEventListener("input", () => {
+      AeroAudioStore.isSeeking = true;
+      const previewTime = parseFloat(seekSlider.value);
+      const audio = AeroAudioStore.audio;
+      const tr = LUMIAERO_TRACKS[AeroAudioStore.currentIdx];
+      const dur = audio && audio.duration && isFinite(audio.duration) ? formatSecs(audio.duration) : tr.duration;
+      const clockEl = document.getElementById("lcd-time");
+      if (clockEl) clockEl.textContent = `${formatSecs(previewTime)} / ${dur}`;
+    });
+
+    seekSlider.addEventListener("change", () => {
+      const audio = AeroAudioStore.audio;
+      if (audio && audio.duration && isFinite(audio.duration)) {
+        audio.currentTime = parseFloat(seekSlider.value);
+      }
+      AeroAudioStore.isSeeking = false;
+      syncAllPlayerUI();
+    });
+  }
+
+  if (rwBtn) {
+    rwBtn.addEventListener("click", () => {
+      AeroAudioStore.audio.currentTime = Math.max(0, AeroAudioStore.audio.currentTime - 10);
+      syncAllPlayerUI();
+    });
+  }
+
+  if (ffBtn) {
+    ffBtn.addEventListener("click", () => {
+      const audio = AeroAudioStore.audio;
+      if (!audio.duration) return;
+      audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+      syncAllPlayerUI();
+    });
+  }
+
+  if (playBtn) playBtn.addEventListener("click", toggleGlobalPlay);
+  if (stopBtn) stopBtn.addEventListener("click", stopGlobalAudio);
+  if (prevBtn) prevBtn.addEventListener("click", () => selectGlobalTrack(AeroAudioStore.currentIdx - 1, true));
+  if (nextBtn) nextBtn.addEventListener("click", () => selectGlobalTrack(AeroAudioStore.currentIdx + 1, true));
+
+  rows.forEach((row, i) => {
+    row.addEventListener("click", (e) => {
+      if (e.target.closest(".dl-chip")) return;
+      selectGlobalTrack(i, true);
+    });
+  });
+
+  if (AeroAudioStore.playing) startVisualizerBars();
+  syncAllPlayerUI();
+}
+
+/* 3. Interactive Poppable Iridescent Soap Bubbles */
 function initPoppableBubbles() {
   const field = document.getElementById("bubble-field");
   if (!field) return;
@@ -48,7 +414,7 @@ function initPoppableBubbles() {
     const b = document.createElement("div");
     b.className = "soap-bubble";
 
-    const size = Math.floor(Math.random() * 48) + 22; // 22px - 70px
+    const size = Math.floor(Math.random() * 48) + 22;
     const left = Math.floor(Math.random() * 94) + 2;
     const duration = (Math.random() * 11 + 9).toFixed(1);
     const delay = (Math.random() * 8).toFixed(1);
@@ -60,7 +426,8 @@ function initPoppableBubbles() {
     b.style.animationDelay = `-${delay}s`;
     b.title = "Click to pop bubble";
 
-    b.addEventListener("click", (e) => {
+    const popHandler = (e) => {
+      e.preventDefault();
       e.stopPropagation();
       if (b.classList.contains("popping")) return;
       b.classList.add("popping");
@@ -71,8 +438,9 @@ function initPoppableBubbles() {
       setTimeout(() => {
         b.remove();
         spawnBubble();
-      }, 280);
-    });
+      }, 260);
+    };
+    b.addEventListener("pointerdown", popHandler);
 
     field.appendChild(b);
   }
@@ -82,7 +450,7 @@ function initPoppableBubbles() {
   }
 }
 
-/* 2. Swimming Clownfish, Yellow Tangs & Iridescent MSN-Style Prism Butterflies */
+/* 4. Swimming Clownfish, Yellow Tangs & Iridescent Prism Butterflies */
 function initAquaticLifeAndButterflies() {
   const layer = document.getElementById("aquatic-life-layer");
   if (!layer) return;
@@ -98,13 +466,10 @@ function initAquaticLifeAndButterflies() {
       </defs>
       <path d="M22,36 L4,18 Q10,36 4,54 Z" fill="url(#cfBody)" stroke="#1a1a1a" stroke-width="2"/>
       <ellipse cx="64" cy="36" rx="44" ry="23" fill="url(#cfBody)" stroke="#1a1a1a" stroke-width="2"/>
-      <!-- White Clownfish Stripes -->
       <path d="M44,15 Q50,36 44,57 L53,57 Q59,36 53,15 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.8"/>
       <path d="M74,14 Q80,36 74,58 L83,57 Q89,36 83,15 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.8"/>
-      <!-- Top & Side Fins -->
       <path d="M48,14 Q62,2 76,14 Z" fill="url(#cfBody)" stroke="#1a1a1a" stroke-width="1.8"/>
       <ellipse cx="66" cy="43" rx="10" ry="6" transform="rotate(-20 66 43)" fill="#ff8c1a" stroke="#1a1a1a" stroke-width="1.5"/>
-      <!-- Eye & Gloss -->
       <circle cx="95" cy="31" r="4.5" fill="#111"/>
       <circle cx="96.5" cy="29.5" r="1.6" fill="#fff"/>
       <ellipse cx="64" cy="23" rx="26" ry="5" fill="#ffffff" opacity="0.35"/>
@@ -165,7 +530,7 @@ function initAquaticLifeAndButterflies() {
   });
 }
 
-/* 3. Live Desktop Wallpaper Switcher */
+/* 5. Live Desktop Wallpaper Switcher */
 function initWallpaperSwitcher() {
   const stage = document.getElementById("wallpaper-stage");
   const chips = document.querySelectorAll("[data-wallpaper]");
@@ -191,7 +556,7 @@ function initWallpaperSwitcher() {
   });
 }
 
-/* 4. Live System Tray Clock */
+/* 6. Live System Tray Clock */
 function initSystemTrayClock() {
   const clockEl = document.getElementById("tray-clock");
   if (!clockEl) return;
@@ -204,224 +569,4 @@ function initSystemTrayClock() {
   };
   update();
   setInterval(update, 15000);
-}
-
-/* 5. Deluxe Customizable 2007 Media Player (Skins + Real Scrubber Seeking + -10s/+10s + Volume + Download) */
-function initDeluxeMediaPlayer() {
-  const chassis = document.getElementById("futuristic-player");
-  if (!chassis) return;
-
-  // Player Skin Switcher
-  const skinPills = document.querySelectorAll("[data-player-skin]");
-  const savedSkin = localStorage.getItem("missPixelPlayerSkin");
-  if (savedSkin) {
-    chassis.className = `futuristic-player-chassis ${savedSkin}`;
-    skinPills.forEach((p) => p.classList.toggle("skin-active", p.getAttribute("data-player-skin") === savedSkin));
-  }
-
-  skinPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const skinClass = pill.getAttribute("data-player-skin");
-      chassis.className = `futuristic-player-chassis ${skinClass}`.trim();
-      localStorage.setItem("missPixelPlayerSkin", skinClass);
-      skinPills.forEach((p) => p.classList.remove("skin-active"));
-      pill.classList.add("skin-active");
-    });
-  });
-
-  const tracks = [
-    {
-      title: "01. Echo of Aero",
-      artist: "Project LumiAero // Instrumental",
-      duration: "01:55",
-      file: "track1.mp3",
-      cover: "art-glass-dolphin.jpg"
-    },
-    {
-      title: "02. Fantasy Ambience",
-      artist: "Project LumiAero // Instrumental",
-      duration: "02:32",
-      file: "track2.mp3",
-      cover: "bg-bliss-skyline.jpg"
-    },
-    {
-      title: "03. Ikigai",
-      artist: "Project LumiAero // Instrumental",
-      duration: "02:39",
-      file: "track3.mp3",
-      cover: "art-prism-butterfly.jpg"
-    }
-  ];
-
-  let currentIdx = 0;
-  let playing = false;
-  let isSeeking = false;
-  let audioObj = new Audio();
-  let vizInterval = null;
-
-  const titleEl = document.getElementById("lcd-title");
-  const artistEl = document.getElementById("lcd-artist");
-  const coverEl = document.getElementById("lcd-cover");
-  const clockEl = document.getElementById("lcd-time");
-  const seekSlider = document.getElementById("seek-slider");
-  const volSlider = document.getElementById("vol-slider");
-  const playBtn = document.getElementById("btn-play");
-  const stopBtn = document.getElementById("btn-stop");
-  const prevBtn = document.getElementById("btn-prev");
-  const nextBtn = document.getElementById("btn-next");
-  const rwBtn = document.getElementById("btn-rw");
-  const ffBtn = document.getElementById("btn-ff");
-  const rows = document.querySelectorAll(".track-row");
-  const bars = document.querySelectorAll(".spec-bar");
-
-  function formatSecs(sec) {
-    if (!sec || isNaN(sec) || !isFinite(sec)) return "00:00";
-    const m = String(Math.floor(sec / 60)).padStart(2, "0");
-    const s = String(Math.floor(sec % 60)).padStart(2, "0");
-    return `${m}:${s}`;
-  }
-
-  function renderTime() {
-    const cur = audioObj ? audioObj.currentTime : 0;
-    const dur = audioObj && audioObj.duration && isFinite(audioObj.duration)
-      ? audioObj.duration
-      : null;
-
-    const totalStr = dur ? formatSecs(dur) : tracks[currentIdx].duration;
-    clockEl.textContent = `${formatSecs(cur)} / ${totalStr}`;
-
-    if (seekSlider && !isSeeking) {
-      if (dur && dur > 0) {
-        seekSlider.max = Math.floor(dur);
-        seekSlider.value = Math.floor(cur);
-      } else {
-        seekSlider.value = 0;
-      }
-    }
-  }
-
-  function selectTrack(idx) {
-    currentIdx = (idx + tracks.length) % tracks.length;
-    const tr = tracks[currentIdx];
-    titleEl.textContent = tr.title;
-    artistEl.textContent = tr.artist;
-    if (coverEl) coverEl.src = tr.cover;
-
-    rows.forEach((r, i) => r.classList.toggle("is-active", i === currentIdx));
-
-    haltEngine();
-    audioObj = new Audio(tr.file);
-    audioObj.preload = "metadata";
-    if (volSlider) audioObj.volume = parseFloat(volSlider.value);
-
-    audioObj.addEventListener("loadedmetadata", renderTime);
-    audioObj.addEventListener("timeupdate", renderTime);
-    audioObj.addEventListener("ended", () => {
-      selectTrack(currentIdx + 1);
-      beginPlay();
-    });
-
-    renderTime();
-  }
-
-  function beginPlay() {
-    playing = true;
-    playBtn.textContent = "PAUSE";
-    startBars();
-    audioObj.play().catch((err) => console.warn("Audio playback info:", err));
-  }
-
-  function pausePlay() {
-    playing = false;
-    playBtn.textContent = "PLAY";
-    stopBars();
-    if (audioObj) audioObj.pause();
-  }
-
-  function haltEngine() {
-    playing = false;
-    playBtn.textContent = "PLAY";
-    stopBars();
-    if (audioObj) {
-      audioObj.pause();
-      audioObj.currentTime = 0;
-    }
-    renderTime();
-  }
-
-  function startBars() {
-    if (vizInterval) clearInterval(vizInterval);
-    vizInterval = setInterval(() => {
-      bars.forEach((b) => {
-        b.style.height = `${Math.floor(Math.random() * 82) + 14}%`;
-      });
-    }, 140);
-  }
-
-  function stopBars() {
-    if (vizInterval) {
-      clearInterval(vizInterval);
-      vizInterval = null;
-    }
-    bars.forEach((b) => (b.style.height = "16%"));
-  }
-
-  // Smooth Range Slider Seeking (Vorspulen / Zurückspulen)
-  if (seekSlider) {
-    seekSlider.addEventListener("input", () => {
-      isSeeking = true;
-      const previewTime = parseFloat(seekSlider.value);
-      const dur = audioObj && audioObj.duration && isFinite(audioObj.duration)
-        ? formatSecs(audioObj.duration)
-        : tracks[currentIdx].duration;
-      clockEl.textContent = `${formatSecs(previewTime)} / ${dur}`;
-    });
-
-    seekSlider.addEventListener("change", () => {
-      if (audioObj && audioObj.duration && isFinite(audioObj.duration)) {
-        audioObj.currentTime = parseFloat(seekSlider.value);
-      }
-      isSeeking = false;
-      renderTime();
-    });
-  }
-
-  // -10s / +10s Skip Buttons
-  if (rwBtn) {
-    rwBtn.addEventListener("click", () => {
-      if (!audioObj) return;
-      audioObj.currentTime = Math.max(0, audioObj.currentTime - 10);
-      renderTime();
-    });
-  }
-
-  if (ffBtn) {
-    ffBtn.addEventListener("click", () => {
-      if (!audioObj || !audioObj.duration) return;
-      audioObj.currentTime = Math.min(audioObj.duration, audioObj.currentTime + 10);
-      renderTime();
-    });
-  }
-
-  // Volume Control
-  if (volSlider) {
-    volSlider.addEventListener("input", () => {
-      if (audioObj) audioObj.volume = parseFloat(volSlider.value);
-    });
-  }
-
-  playBtn.addEventListener("click", () => (playing ? pausePlay() : beginPlay()));
-  stopBtn.addEventListener("click", haltEngine);
-  prevBtn.addEventListener("click", () => { selectTrack(currentIdx - 1); beginPlay(); });
-  nextBtn.addEventListener("click", () => { selectTrack(currentIdx + 1); beginPlay(); });
-
-  rows.forEach((row, i) => {
-    row.addEventListener("click", (e) => {
-      if (e.target.closest(".dl-chip")) return; // allow download link click without restarting
-      selectTrack(i);
-      beginPlay();
-    });
-  });
-
-  selectTrack(0);
 }

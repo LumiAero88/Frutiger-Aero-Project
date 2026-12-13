@@ -117,10 +117,20 @@
         <button type="button" class="wp-chip" data-wallpaper="art-glass-dolphin.jpg">Aqua Dolphin</button>
       </div>
     </div>
-    <div class="system-tray">
-      <span id="bubble-pop-count">BUBBLES POPPED: 0</span>
-      <span>|</span>
-      <span id="tray-clock">16:10</span>
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+      <!-- Persistent Taskbar Mini-Player -->
+      <div class="taskbar-mini-player" aria-label="Persistent Background Music Controls">
+        <span id="mini-eq-dot" class="mini-eq-dot" title="Audio status"></span>
+        <button type="button" id="mini-play-btn" class="mini-btn" aria-label="Play or Pause Music">▶</button>
+        <button type="button" id="mini-next-btn" class="mini-btn" aria-label="Next Track">⏭</button>
+        <span id="mini-track-title" class="mini-track-label">01. Echo of Aero</span>
+      </div>
+
+      <div class="system-tray">
+        <span id="bubble-pop-count">BUBBLES POPPED: 0</span>
+        <span>|</span>
+        <span id="tray-clock">16:22</span>
+      </div>
     </div>
   </footer>
 
